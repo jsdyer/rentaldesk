@@ -1,0 +1,10 @@
+{
+  "default_province": "BC",
+  "default_compare": "NS",
+  "default_topic": "deposit",
+  "topics": {
+    "deposit": "Deposits and moving in",
+    "rent": "Rent changes and notices",
+    "dispute": "Forms and dispute preparation"
+  }
+}

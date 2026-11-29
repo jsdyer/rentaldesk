@@ -1,7 +1,4 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
-}
+export const checks={deposit:['Identify whether the payment is a security deposit, rent deposit, pet deposit or a separate permitted fee.','Keep the tenancy agreement, payment receipt and move-in condition record.','Check who holds the deposit, interest rules and the official return or claim process.'],rent:['Keep the complete notice and evidence of when and how it was delivered.','Identify the lease type, last increase and the rule for the notice’s effective date.','Check exemptions, approved orders and response options with the official office before any deadline.'],dispute:['Collect the agreement, notices, receipts, inspection records and relevant correspondence.','Write a dated factual timeline and identify the outcome you are asking for.','Use the correct official application, service rules and evidence instructions; filing and service are separate steps.']};
+export function chosen(rows,province,compare){return[province,compare].filter((v,i,a)=>v&&a.indexOf(v)===i).map(id=>rows.find(r=>r.id===id)).filter(Boolean)}
+export function outdated(reviewed,days,now=new Date()){return now-new Date(reviewed+'T23:59:59Z')>days*86400000}
+export function exportNote(rows,topic){return ['Rental Desk — reference checklist, not a legal determination.','Topic: '+topic,...rows.flatMap(r=>['',r.name+' · Reviewed '+r.reviewed_at,r.alert,r[topic]||r.scope,'Scope: '+r.scope,'Official office: '+r.office,'Source: '+(r[topic+'_source']||r.office)])].filter(Boolean).join('\n')}

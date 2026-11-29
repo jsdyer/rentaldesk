@@ -1,40 +1,7 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
-}
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+import{checks,chosen,outdated,exportNote}from'./model.mjs';
+const $=s=>document.querySelector(s),el=(t,text)=>{const n=document.createElement(t);if(text!==undefined)n.textContent=text;return n};let data,config,selected=[];
+function link(parent,text,href){const a=el('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';parent.append(a)}
+function render(){const topic=$('#topic').value;selected=chosen(data.jurisdictions,$('#province').value,$('#compare').value);const out=$('#results');out.replaceChildren();$('#status').textContent=selected.map(r=>r.name).join(' and ')+' · '+config.topics[topic]+'. Source summaries reviewed '+data.reviewed_at+'.';for(const r of selected){const card=el('article');card.className='record';card.append(el('h2',r.name));if(r.alert){const p=el('p',r.alert);p.className='notice';card.append(p)}card.append(el('p',topic==='dispute'?'Use the official office’s current forms and dispute instructions. This tool does not file an application or decide whether a notice is valid.':r[topic]));link(card,'Read the source for this topic ↗',r[topic+'_source']||r.office);card.append(el('h3','Check whether these rules fit'),el('p',r.scope));link(card,'Official forms / tenancy office ↗',r.forms||r.office);card.append(el('p','Summary reviewed '+r.reviewed_at));out.append(card)}const list=$('#checklist');list.replaceChildren();for(const text of checks[topic]){const label=el('label');label.className='check';const input=el('input');input.type='checkbox';label.append(input,document.createTextNode(text));list.append(label)}$('#review-warning').hidden=!outdated(data.reviewed_at,data.review_after_days);const params=new URLSearchParams({province:$('#province').value,compare:$('#compare').value,topic});history.replaceState(null,'','?'+params)}
+for(const id of['province','compare','topic'])$('#'+id).onchange=render;
+$('#export').onclick=()=>{const text=exportNote(selected,$('#topic').value)+'\n\n'+[...$('#checklist').querySelectorAll('label')].map(l=>(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent).join('\n');const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='rental-desk-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share-status').textContent='Comparison link copied.'}catch{$('#share-status').textContent='Copy the URL from your address bar.'}};$('#print').onclick=()=>window.print();
+try{[data,config]=await Promise.all(['./data/rules.json','./config.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('The saved reference could not be loaded. Use the source guides below.');return r.json()}));const params=new URLSearchParams(location.search);for(const id of['province','compare']){const n=$('#'+id);if(id==='compare')n.append(new Option('No comparison',''));for(const r of data.jurisdictions)n.append(new Option(r.name,r.id));const selected=params.get(id)??config['default_'+id];n.value=data.jurisdictions.some(r=>r.id===selected)?selected:id==='compare'?'':config.default_province}for(const[k,v]of Object.entries(config.topics))$('#topic').append(new Option(v,k));$('#topic').value=Object.hasOwn(config.topics,params.get('topic'))?params.get('topic'):config.default_topic;render()}catch(e){$('#status').textContent=e.message}

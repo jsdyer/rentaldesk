@@ -61,3 +61,5 @@
   the application name on the page. Retain the build-time search metadata helper,
   choose an accurate app category, and derive any Dataset metadata from real inputs.
   Never substitute a build timestamp for a source edition or fabricate ratings.
+
+- Push native changes with both author and committer `911357+jsdyer@users.noreply.github.com`; no ZIP handoff. Preserve working GitHub authorization. Never reset source review dates without reviewing the underlying rules.

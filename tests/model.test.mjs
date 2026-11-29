@@ -1,21 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import test from'node:test';import assert from'node:assert/strict';import{chosen,outdated,exportNote}from'../web/model.mjs';
+test('new jurisdictions work beyond defaults and comparison cannot duplicate',()=>{const rows=[{id:'XY',name:'New jurisdiction'}];assert.equal(chosen(rows,'XY','XY').length,1);assert.equal(chosen(rows,'XY','').length,1)});
+test('review age is not silently replaced by visit date',()=>{assert.equal(outdated('2026-11-29',45,new Date('2026-11-30')),false);assert.equal(outdated('2026-11-29',45,new Date('2027-02-01')),true)});
+test('export preserves scope, transition alerts and source provenance',()=>{const txt=exportNote([{name:'Yukon',reviewed_at:'2026-11-29',alert:'Transition December 1',rent:'Different notice rule',scope:'Specific tenancies',office:'https://yukon.ca',rent_source:'https://yukon.ca/rules'}],'rent');assert.match(txt,/Transition/);assert.match(txt,/Specific tenancies/);assert.match(txt,/https:\/\/yukon.ca\/rules/)});

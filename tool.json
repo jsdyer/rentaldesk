@@ -1,16 +1,22 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "rentaldesk",
+  "title": "Rental Desk",
+  "description": "Compare provincial and territorial rental deposit guidance, rent-change procedures and official dispute forms with dated source notes.",
+  "category": "places",
+  "tags": [
+    "housing",
+    "tenancy",
+    "Canada",
+    "deposits",
+    "forms"
+  ],
+  "icon": "house",
+  "url": "/rentaldesk/",
+  "source": "https://github.com/jsdyer/rentaldesk",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Manually reviewed official tenancy sources for all 13 provinces and territories, with distinct deposit purposes, exceptions and review dates."
   }
 }
