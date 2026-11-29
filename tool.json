@@ -10,7 +10,7 @@
     "deposits",
     "forms"
   ],
-  "icon": "house",
+  "icon": "building-2",
   "url": "/rentaldesk/",
   "source": "https://github.com/jsdyer/rentaldesk",
   "hosting": "project",
