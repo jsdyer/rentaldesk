@@ -5,3 +5,13 @@ function render(){const topic=$('#topic').value;selected=chosen(data.jurisdictio
 for(const id of['province','compare','topic'])$('#'+id).onchange=render;
 $('#export').onclick=()=>{const text=exportNote(selected,$('#topic').value)+'\n\n'+[...$('#checklist').querySelectorAll('label')].map(l=>(l.querySelector('input').checked?'[x] ':'[ ] ')+l.textContent).join('\n');const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='rental-desk-checklist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share-status').textContent='Comparison link copied.'}catch{$('#share-status').textContent='Copy the URL from your address bar.'}};$('#print').onclick=()=>window.print();
 try{[data,config]=await Promise.all(['./data/rules.json','./config.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('The saved reference could not be loaded. Use the source guides below.');return r.json()}));const params=new URLSearchParams(location.search);for(const id of['province','compare']){const n=$('#'+id);if(id==='compare')n.append(new Option('No comparison',''));for(const r of data.jurisdictions)n.append(new Option(r.name,r.id));const selected=params.get(id)??config['default_'+id];n.value=data.jurisdictions.some(r=>r.id===selected)?selected:id==='compare'?'':config.default_province}for(const[k,v]of Object.entries(config.topics))$('#topic').append(new Option(v,k));$('#topic').value=Object.hasOwn(config.topics,params.get('topic'))?params.get('topic'):config.default_topic;render()}catch(e){$('#status').textContent=e.message}
+
+const localScope={
+ toronto:'RentSafeTO evaluates registered apartment buildings. A higher score is better. Compare visit dates and follow the city record for details.',
+ vancouver:'Vancouver lists unresolved bylaw issues for licensed rental properties with five or more units. Read the issue count and update date. There is no citywide score here.',
+ halifax:'Halifax lists residential standards orders. Several bylaw entries can refer to one order.',
+ montreal:'Montréal assesses exteriors and shared areas. Lower scores are better on its own scale.'
+};
+const cityPicker=document.querySelector('#building-city');
+function describeCity(){document.querySelector('#building-scope').textContent=localScope[cityPicker.value];document.querySelector('#building-address').placeholder=cityPicker.value==='toronto'?'Try 423 Yonge St':'Street or building number'}
+cityPicker.addEventListener('change',describeCity);describeCity();

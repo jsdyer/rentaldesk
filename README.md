@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Choose any Canadian province or territory and a topic: deposits, rent changes or dispute preparation. Compare a second jurisdiction, check the scope and exceptions, follow the official forms, and export or print a practical checklist. The starting example compares BC and Nova Scotia deposits. Thirteen source-backed guides are pre-rendered for search. Every summary has a manual review date; Yukon’s December 1, 2026 transition and older territorial guide editions are explicit. No legal deadline calculator, filing or rent-withholding recommendation.
+Use the address search to open Building Report with the city and street already selected. Compare Toronto evaluations or check Vancouver’s outstanding rental issues.
 <!-- /coolcode:guide -->
 
 ## Sources and maintenance
@@ -32,3 +33,5 @@ python3 -m http.server 8000 --directory dist
 ```
 
 The build is offline. GitHub Actions runs browser checks at desktop and phone widths and deploys successful main builds through Pages. Push with author and committer `911357+jsdyer@users.noreply.github.com`, preserving existing authorization. No ZIP handoff. Synchronize the hub manifest, guide, sitemap and lifecycle audit after successful deployment.
+
+The address form submits city and q to the sibling Building Report URL. The address appears in the URL, so omit unit and personal details. Building Report maintains the municipal data, dates and official links. Update the city options and coverage text together when that scope changes. Verify a Toronto address and Vancouver area after publication.
