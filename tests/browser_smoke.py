@@ -20,6 +20,16 @@ def main():
     page.locator('#building-city').select_option('toronto')
     assert 'RentSafeTO' in page.locator('#building-scope').inner_text()
     page.locator('#province').select_option('ON');page.locator('#compare').select_option('QC');assert 'final rental period' in page.locator('#results').inner_text();assert 'cannot require' in page.locator('#results').inner_text();page.locator('#topic').select_option('rent');page.locator('#province').select_option('YT');assert 'December 1, 2026' in page.locator('#results').inner_text();page.locator('#checklist input').first.check()
+    page.locator('#swap').click()
+    assert page.locator('#province').input_value()=='QC'
+    assert page.locator('#checklist input').first.is_checked()
+    assert page.locator('#done-count').inner_text().startswith('1 of')
+    page.locator('#topic').select_option('deposit')
+    assert not page.locator('#checklist input').first.is_checked()
+    page.locator('#topic').select_option('rent')
+    page.locator('#swap').click()
+    assert page.locator('#checklist input').first.is_checked()
+    assert 'province=YT&compare=QC&topic=rent' in page.url
     with page.expect_download()as download:page.locator('#export').click()
     assert download.value.suggested_filename.endswith('.txt');page.reload();page.wait_for_function("document.querySelector('#status').textContent.includes('Source summaries reviewed')");assert page.locator('#province').input_value()=='YT';assert not page.locator('#checklist input').first.is_checked();page.screenshot(path=str(screenshots/'desktop.png'),full_page=True);page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(screenshots/'mobile.png'),full_page=True);assert not errors,errors;browser.close()
   finally:server.shutdown()

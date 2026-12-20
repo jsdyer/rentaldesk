@@ -35,3 +35,7 @@ python3 -m http.server 8000 --directory dist
 The build is offline. GitHub Actions runs browser checks at desktop and phone widths and deploys successful main builds through Pages. Push with author and committer `911357+jsdyer@users.noreply.github.com`, preserving existing authorization. No ZIP handoff. Synchronize the hub manifest, guide, sitemap and lifecycle audit after successful deployment.
 
 The address form submits city and q to the sibling Building Report URL. The address appears in the URL, so omit unit and personal details. Building Report maintains the municipal data, dates and official links. Update the city options and coverage text together when that scope changes. Verify a Toronto address and Vancouver area after publication.
+
+### Keep separate checklists
+
+Switch topics or locations and return to the same selection to resume its checklist. Swap reverses a pair without losing checkmarks. This temporary progress lives only in the current page and clears on reload. Download the checklist to keep a local copy. Shared comparison links contain only places and topic.
